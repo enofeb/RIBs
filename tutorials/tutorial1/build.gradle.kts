@@ -17,6 +17,7 @@
 plugins {
     id("ribs.android.application.errorprone")
     alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.ksp)
 }
 
 android {
@@ -31,6 +32,8 @@ dependencies {
     kapt(project(":libraries:rib-compiler-test"))
     ksp(libs.dagger.compiler)
     implementation(project(":libraries:rib-android"))
+    implementation(project(":libraries:rib-android-compose"))
+    implementation(project(":libraries:rib-coroutines"))
     implementation(libs.androidx.appcompat)
     implementation(libs.dagger.library)
     implementation(libs.rxbinding)
